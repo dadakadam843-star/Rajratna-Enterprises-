@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b55">
+<title>राजरत्न एंटरप्राइजेस | सरकारी व डिजिटल सेवा</title>
+<style>
+:root{--navy:#102b55;--blue:#1769aa;--gold:#f4b942;--ink:#182235;--muted:#5d6878;--bg:#f3f6fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#102b55,#1769aa);color:#fff;padding:24px 16px 28px;text-align:center}
+.brand{font-size:25px;font-weight:850;letter-spacing:.2px}.tag{font-size:14px;margin-top:6px;color:#e6efff}
+.wrap{max-width:760px;margin:auto;padding:14px}
+.hero{background:#fff;border-radius:18px;padding:20px;box-shadow:0 5px 20px #142b5012;margin-top:-12px}
+.kicker{color:#a56600;font-weight:800;font-size:13px}.hero h1{font-size:25px;line-height:1.3;margin:6px 0 10px;color:var(--navy)}
+.hero p{margin:0;color:var(--muted)}
+.section{margin:22px 0}.section h2{font-size:21px;color:var(--navy);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{background:#fff;border:1px solid #e3eaf3;border-radius:13px;padding:13px;min-height:75px}
+.item strong{display:block;color:#172b4d;font-size:15px}.item small{color:var(--muted)}
+.loan .item{border-left:4px solid var(--gold)}
+.note{background:#fff8e8;border:1px solid #f4d99b;border-radius:12px;padding:13px;font-size:13px;color:#624a19}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+a.btn,button.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:11px 16px;font-weight:750;font-size:14px;cursor:pointer}
+.primary{background:#0b8f54;color:white}.secondary{background:#eaf2ff;color:#12477c}.dark{background:var(--navy);color:#fff}
+.contact{background:var(--navy);color:white;border-radius:16px;padding:18px;margin:22px 0}
+.contact h2{color:white;margin-top:0}.contact p{margin:6px 0;color:#e7efff}
+footer{text-align:center;padding:18px;color:#657184;font-size:12px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:22px}.item{padding:11px}.item strong{font-size:14px}}
+
+.share-panel{background:linear-gradient(135deg,#fff,#edf5ff);border:1px solid #d8e6f8;border-radius:16px;padding:16px;margin:18px 0}
+.share-panel h2{margin:0 0 6px;color:#102b55;font-size:20px}
+.share-panel p{margin:0;color:#5d6878;font-size:13px}
+.share-buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.share-buttons .btn{flex:1 1 145px;text-align:center}
+.whatsapp{background:#168b55;color:white}
+.copy{background:#e8eef8;color:#173b68}
+.hero{background:linear-gradient(145deg,#fff 0%,#f3f8ff 100%);border:1px solid #dfe9f6}
+.hero h1{font-size:27px}
+.hero .kicker{display:inline-block;background:#fff1cc;padding:4px 10px;border-radius:30px}
+.section h2{padding-bottom:7px;border-bottom:2px solid #e5edf7}
+h3{font-size:17px;color:#1769aa;margin:18px 0 9px}
+.item{box-shadow:0 3px 12px #142b5008;transition:transform .15s ease}
+.item:active{transform:scale(.99)}
+@media(max-width:430px){.hero h1{font-size:23px}}
+</style>
+
+<style>
+.tap-card{cursor:pointer;position:relative;overflow:hidden}
+.tap-card:focus{outline:3px solid #8bbcff;outline-offset:2px}
+.visual{height:70px;border-radius:10px;margin:0 0 9px;display:flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(135deg,#e9f3ff,#fff4d9)}
+.loan-v{background:linear-gradient(135deg,#fff0c8,#fff)}
+.gov-v{background:linear-gradient(135deg,#e9f6ed,#fff)}
+.digital-v{background:linear-gradient(135deg,#e8f0ff,#fff)}
+.tap-hint{font-size:12px;color:#1769aa;font-weight:700;margin-top:6px}
+.detail-backdrop{position:fixed;inset:0;background:#07172dcc;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:99}
+.detail-backdrop.open{display:flex}
+.detail-box{width:min(100%,560px);max-height:86vh;overflow:auto;background:white;border-radius:20px;padding:20px;box-shadow:0 15px 50px #0005}
+.detail-box h2{margin:0 36px 10px 0;color:#102b55;font-size:22px}
+.detail-box p{color:#4c5a6d}
+.detail-box ul{padding-left:22px}
+.detail-close{float:right;border:0;background:#edf2f8;border-radius:50%;width:36px;height:36px;font-size:20px}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.detail-actions a{flex:1;text-align:center}
+@media(min-width:600px){.detail-backdrop{align-items:center}}
+</style>
+
+</head>
+<body>
+<header>
+ <div class="brand">राजरत्न एंटरप्राइजेस</div>
+ <div class="tag">सर्व सरकारी व डिजिटल सेवा मार्गदर्शन एकाच ठिकाणी</div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="kicker">व्यवसाय सुरू करण्यासाठी मार्गदर्शन</div>
+  <h1>सरकारी कर्ज योजना व लोन मार्गदर्शन</h1>
+  <p>योग्य योजना समजून घ्या, आवश्यक कागदपत्रांची माहिती मिळवा आणि अर्ज प्रक्रियेसाठी मार्गदर्शन घ्या.</p>
+  <div class="actions">
+   <a class="btn primary" href="https://wa.me/919607023105?text=%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%9C%20%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A5%87%E0%A4%AC%E0%A4%BE%E0%A4%AC%E0%A4%A4%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80">WhatsApp वर चौकशी करा</a>
+   <a class="btn secondary" href="#all-services">इतर सर्व सेवा पहा</a>
+  </div>
+ </section>
+
+ <section class="section loan">
+  <h2>कर्ज योजना मार्गदर्शन</h2>
+  <div class="grid">
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>आई कर्ज योजना</strong><small>पात्रता, कागदपत्रे व अर्ज मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>CMEGP</strong><small>नवीन उद्योग/व्यवसायासाठी योजना माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>PMEGP</strong><small>नवीन उद्योगासाठी पात्रता व प्रक्रिया</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>मुद्रा कर्ज</strong><small>व्यवसाय कर्ज पर्यायांची माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>अण्णासाहेब पाटील महामंडळ</strong><small>योजनेची पात्रता व अर्ज प्रक्रिया</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>OBC महामंडळ</strong><small>उपलब्ध योजनांबाबत मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>लोकशाहीर अण्णा भाऊ साठे महामंडळ</strong><small>पात्रता व कागदपत्रांची माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>PM स्वनिधी</strong><small>पथविक्रेत्यांसाठी योजना मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>PM विश्वकर्मा</strong><small>नोंदणी व लाभांची माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual loan-v">🏦</div><strong>व्यवसाय प्रकल्प अहवाल</strong><small>व्यवसाय निवड, खर्च व DPR मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+  </div>
+  <p class="note"><strong>महत्त्वाची सूचना:</strong> राजरत्न एंटरप्राइजेस कर्ज देत नाही. आम्ही फक्त योजना, पात्रता, कागदपत्रे व अर्ज प्रक्रियेबाबत मार्गदर्शन करतो. कर्ज किंवा अनुदान मंजुरीची हमी दिली जात नाही. अंतिम निर्णय संबंधित बँक/महामंडळ/शासकीय विभागाचा असतो. योजना नियम व पात्रता वेळोवेळी बदलू शकतात.</p>
+ </section>
+
+ <section class="section" id="all-services">
+  <h2>आमच्या इतर सर्व सेवा</h2>
+  <h3>बांधकाम कामगार सेवा</h3>
+  <div class="grid">
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">👷</div><strong>नवीन नोंदणी</strong><small>पात्रता व कागदपत्रे</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">👷</div><strong>नूतनीकरण</strong><small>नोंदणी नूतनीकरण मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">👷</div><strong>90 दिवस काम प्रमाणपत्र</strong><small>आवश्यक कागदपत्रांची माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">👷</div><strong>कामगार कल्याण योजना</strong><small>उपलब्ध लाभ व अर्ज मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+  </div>
+  <h3>सरकारी योजना व प्रमाणपत्रे</h3>
+  <div class="grid">
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">📋</div><strong>महिला व मुलींच्या योजना</strong><small>योजना माहिती व अर्ज मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">📋</div><strong>विधवा पेन्शन</strong><small>पात्रता व कागदपत्रे</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">📋</div><strong>बाल संगोपन योजना</strong><small>अर्ज प्रक्रियेची माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">📋</div><strong>लेक लाडकी योजना</strong><small>योजना व कागदपत्रे</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">📋</div><strong>शिष्यवृत्ती</strong><small>विद्यार्थ्यांसाठी योजना माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">📋</div><strong>शेतकरी योजना</strong><small>योजना व ऑनलाइन अर्ज मदत</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">📋</div><strong>महा ID</strong><small>विविध योजनांसाठी आवश्यकतेबाबत मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+  </div>
+  <h3>आधार, पॅन व डिजिटल कार्ड सेवा</h3>
+  <div class="grid">
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">🪪</div><strong>आधार कार्ड सेवा</strong><small>उपलब्ध अधिकृत सेवांबाबत मदत</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">🪪</div><strong>आधार मोबाईल / ई-मेल</strong><small>अपडेट प्रक्रियेची माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">🪪</div><strong>पॅन कार्ड</strong><small>नवीन अर्ज व दुरुस्ती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">👷</div><strong>ई-श्रम कार्ड</strong><small>नोंदणी मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">🪪</div><strong>आयुष्मान भारत कार्ड</strong><small>पात्रता तपासणी व अर्ज मदत</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">🪪</div><strong>ABHA कार्ड</strong><small>डिजिटल हेल्थ आयडी मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">🪪</div><strong>मतदार ओळखपत्र</strong><small>नवीन अर्ज, नाव/पत्ता/फोटो दुरुस्ती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">🪪</div><strong>PVC कार्ड प्रिंटिंग</strong><small>उपलब्ध कार्ड प्रिंट सेवा</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+  </div>
+  <h3>रेशन कार्ड व इतर ऑनलाइन सेवा</h3>
+  <div class="grid">
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">📄</div><strong>रेशन कार्ड</strong><small>नवीन अर्ज, नाव समाविष्ट/कमी, पत्ता बदल</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">📄</div><strong>गॅझेट मार्गदर्शन</strong><small>नाव बदलासाठी कागदपत्रांची माहिती</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual gov-v">👷</div><strong>विवाह नोंदणी कागदपत्रे</strong><small>लग्नानंतर नाव बदलासाठी मार्गदर्शन</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+   <div class="item tap-card" role="button" tabindex="0" onclick="openService(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openService(this)}"><div class="visual digital-v">📄</div><strong>ऑनलाइन अर्ज सेवा</strong><small>विविध सरकारी पोर्टलवरील अर्ज मदत</small><div class="tap-hint">माहितीसाठी क्लिक करा ›</div></div>
+  </div>
+ </section>
+
+
+ <section class="share-panel">
+  <h2>ही सेवा माहिती WhatsApp वर शेअर करा</h2>
+  <p>तुमच्या मित्र-परिवाराला राजरत्न एंटरप्राइजेसच्या सर्व सेवा एका क्लिकमध्ये पाठवा.</p>
+  <div class="share-buttons">
+   <a class="btn whatsapp" id="waShare" href="https://wa.me/?text=%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B0%E0%A4%A4%E0%A5%8D%E0%A4%A8%20%E0%A4%8F%E0%A4%82%E0%A4%9F%E0%A4%B0%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%87%E0%A4%9C%E0%A5%87%E0%A4%B8%20-%20%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%B5%20%E0%A4%A1%E0%A4%BF%E0%A4%9C%E0%A4%BF%E0%A4%9F%E0%A4%B2%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE.%20%E0%A4%B2%E0%A5%8B%E0%A4%A8%20%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE%20%E0%A4%B5%20%E0%A4%87%E0%A4%A4%E0%A4%B0%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%AD%E0%A5%87%E0%A4%9F%20%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%20-%20%E0%A4%B8%E0%A4%82%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%95%3A%209607023105" target="_blank" rel="noopener">WhatsApp वर शेअर करा</a>
+   <button class="btn copy" type="button" onclick="sharePage()">मोबाईलमधून शेअर करा</button>
+   <button class="btn secondary" type="button" onclick="copyMessage()">मजकूर कॉपी करा</button>
+  </div>
+  <p id="shareStatus" aria-live="polite" style="margin-top:10px"></p>
+ </section>
+\n <section class="contact">
+  <h2>संपर्क व कार्यालय</h2>
+  <p><strong>पत्ता:</strong> भारत नगर, दत्त मंदिर रोड, मिरज – 416410</p>
+  <p><strong>मोबाईल / WhatsApp:</strong> 9607023105</p>
+  <p><strong>वेळ:</strong> सकाळी 10:30 ते दुपारी 2:00 आणि सायंकाळी 5:00 ते रात्री 8:00</p>
+  <p><strong>रविवार:</strong> सुट्टी</p>
+  <div class="actions">
+   <a class="btn primary" href="https://wa.me/919607023105">WhatsApp संपर्क</a>
+   <a class="btn secondary" href="https://maps.app.goo.gl/6ik6ChHtgER7SMf79?g_st=ac" target="_blank" rel="noopener">Google Maps वर ठिकाण</a>
+  </div>
+ </section>
+
+<div class="detail-backdrop" id="detailBackdrop" onclick="if(event.target===this)closeService()">
+ <div class="detail-box" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <button class="detail-close" onclick="closeService()" aria-label="बंद करा">×</button>
+  <h2 id="detailTitle">सेवेची माहिती</h2>
+  <div id="detailBody"></div>
+  <div class="detail-actions">
+   <a class="btn primary" id="detailWhatsApp" href="https://wa.me/919607023105" target="_blank" rel="noopener">WhatsApp वर चौकशी</a>
+   <button class="btn secondary" onclick="closeService()">बंद करा</button>
+  </div>
+ </div>
+</div>
+
+ <footer>राजरत्न एंटरप्राइजेस • सर्व सेवा नियम, पात्रता व संबंधित विभागाच्या मंजुरीनुसार.</footer>
+</main>
+
+<script>
+const shareText = "રાજरत्न एंटरप्राइजेस – सर्व सरकारी व डिजिटल सेवा मार्गदर्शन एकाच ठिकाणी. कर्ज योजना, बांधकाम कामगार सेवा, आधार-पॅन, Maha ID, मतदार कार्ड, रेशन कार्ड व इतर ऑनलाइन सेवा. संपर्क/WhatsApp: 9607023105. कर्ज मंजुरीची हमी नाही; अंतिम निर्णय संबंधित बँक/महामंडळाचा.";
+async function sharePage(){
+ const status=document.getElementById('shareStatus');
+ if(navigator.share){
+  try{await navigator.share({title:'राजरत्न एंटरप्राइजेस',text:shareText,url:location.href});}
+  catch(e){status.textContent='शेअर रद्द केले किंवा उपलब्ध नाही.';}
+ }else{
+  copyMessage();
+  status.textContent='शेअर सुविधा उपलब्ध नसल्यास मजकूर कॉपी केला आहे. वेबसाइटची लिंक लाईव्ह झाल्यावर तीही शेअर करता येईल.';
+ }
+}
+async function copyMessage(){
+ const status=document.getElementById('shareStatus');
+ try{await navigator.clipboard.writeText(shareText);status.textContent='मजकूर कॉपी झाला. आता WhatsApp मध्ये पेस्ट करा.';}
+ catch(e){status.textContent=shareText;}
+}
+</script>
+\n
+<script>
+function openService(card){
+ const title=card.querySelector('strong')?.textContent?.trim() || 'सेवेची माहिती';
+ const sub=card.querySelector('small')?.textContent?.trim() || '';
+ document.getElementById('detailTitle').textContent=title;
+ const body=document.getElementById('detailBody');
+ body.textContent='';
+ const p=document.createElement('p');
+ p.textContent=title+' या सेवेसाठी राजरत्न एंटरप्राइजेसकडून प्राथमिक माहिती व अर्ज प्रक्रियेबाबत मार्गदर्शन मिळवा.';
+ body.appendChild(p);
+ if(sub){const q=document.createElement('p');q.textContent=sub;body.appendChild(q);}
+ const ul=document.createElement('ul');
+ ['योजनेची/सेवेची सध्याची पात्रता तपासून घ्या.','लागणारी कागदपत्रे संबंधित अधिकृत नियमांनुसार निश्चित करा.','अर्ज कुठे व कसा करायचा याबाबत मार्गदर्शन घ्या.'].forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+ body.appendChild(ul);
+ const note=document.createElement('p');note.className='note';
+ note.textContent='टीप: पात्रता, कागदपत्रे, लाभ व मंजुरी संबंधित शासकीय विभाग/बँकेच्या सध्याच्या नियमांवर अवलंबून असतात. मंजुरीची हमी नाही.';
+ body.appendChild(note);
+ const msg='नमस्कार, मला '+title+' बाबत माहिती व मार्गदर्शन हवे आहे. कृपया संपर्क करा.';
+ document.getElementById('detailWhatsApp').href='https://wa.me/919607023105?text='+encodeURIComponent(msg);
+ document.getElementById('detailBackdrop').classList.add('open');
+}
+function closeService(){document.getElementById('detailBackdrop').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeService();});
+</script>
+
+</body>
+</html>
